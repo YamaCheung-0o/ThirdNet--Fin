@@ -1,0 +1,46 @@
+# DCNet 训练配置文件
+
+# 数据集配置
+dataset:
+  # 图像文件夹路径
+  image_dir: "/homeb/lishunuo/data/train/Images"
+  # 标签文件路径 (Excel或CSV)
+  label_file: "/homeb/lishunuo/data/train/labels.xlsx"
+  # 图像尺寸
+  image_size: [448, 448]
+  # 数据预处理参数
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+# 模型配置
+model:
+  # 主干网络类型
+  backbone: "resnet50"
+  # 分类数量
+  num_classes: 8
+  # 是否使用预训练模型
+  pretrained: True
+
+# 训练配置
+training:
+  # 训练轮数
+  epochs: 50
+  # 批大小
+  batch_size: 16
+  # 初始学习率
+  learning_rate: 0.007
+  # 学习率衰减策略参数
+  power: 0.9
+  # 动量
+  momentum: 0.9
+  # 权重衰减
+  weight_decay: 0.0001
+
+# 系统配置
+system:
+  # 模型保存目录
+  model_save_dir: "ThirdNet/dcnet/checkpoints2"
+  # 使用的GPU编号 (-1表示使用CPU)
+  gpu: 0
+  # 随机种子
+  seed: 42
